@@ -32,19 +32,11 @@ def listdir(dir,dir_o,checker):
         small_folder_path = (str(dir) + '/' + small_folders)
         filenames = os.listdir(small_folder_path)
 
-        for files in filenames:
-            srt_path = (str(dir) + '/' + small_folders + '/' + files)
-            
-            if (checker in srt_path):
-                condition = 1
-            else:
-                condition = 0
+        # Keep the folder if any file in it is a subtitle
+        has_srt = any(files.lower().endswith(checker) for files in filenames)
 
-        if (condition == 1):
-            pass
-        else:
-            dest = shutil.move(small_folder_path, dir_o)
-            
+        if not has_srt:
+            shutil.move(small_folder_path, dir_o)
 
 
 listdir(i_path,o_path,checker)
